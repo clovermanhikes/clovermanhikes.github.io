@@ -136,9 +136,49 @@
   .card p { color: var(--muted); font-size: .98rem; }
   .go { display: inline-block; margin-top: 12px; color: var(--ink); }
   .go::after { content: " \2192"; color: var(--c); }
-  @media (max-width: 420px) {
-    a.card { flex-direction: column; gap: 12px; padding-left: 26px; }
-    .badge { width: 44px; height: 44px; font-size: 1.15rem; }
+  /* Phones: header and all three cards fit on one screen, even inside
+     Instagram's browser, where the visible area is shorter. */
+  @media (max-width: 480px) {
+    body { min-height: 100vh; min-height: 100svh; padding: 0 12px; }
+    main {
+      min-height: 100vh;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 14px 0;
+    }
+    .stripes { gap: 3px; margin-bottom: 12px; }
+    .stripes i { height: 4px; }
+    .caps { font-size: .66rem; letter-spacing: .14em; }
+    h1 {
+      font-size: clamp(2.4rem, 12.5vw, 3.2rem);
+      margin: 4px 0 10px;
+      text-shadow: 2px 2px 0 var(--orange), 4px 4px 0 var(--rust);
+    }
+    .lede { font-size: .92rem; line-height: 1.35; }
+    .cards { gap: 9px; margin-top: 14px; }
+    a.card { gap: 11px; padding: 9px 12px 10px 18px; border-radius: 16px; }
+    a.card::before { width: 6px; }
+    .badge { width: 34px; height: 34px; font-size: .95rem; margin-top: 2px; }
+    .tag { display: block; }
+    h2 { font-size: 1.2rem; margin: 0 0 2px; }
+    .card p { font-size: .82rem; line-height: 1.33; }
+    .go { margin-top: 4px; }
+  }
+  /* Shorter phones: the whole card is still the link, so its label can go. */
+  @media (max-width: 480px) and (max-height: 720px) {
+    .go { display: none; }
+  }
+  /* Smallest phones: keep the first sentence of the longer descriptions. */
+  @media (max-width: 480px) and (max-height: 620px) {
+    main { padding: 8px 0; }
+    .stripes { margin-bottom: 8px; }
+    .lede { font-size: .85rem; line-height: 1.3; }
+    .cards { gap: 7px; margin-top: 10px; }
+    a.card { padding-top: 7px; padding-bottom: 7px; }
+    .card p { font-size: .78rem; }
+    .more { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     a.card { transition: none; }
@@ -171,7 +211,7 @@
       <div>
         <span class="caps tag">Community</span>
         <h2 class="display">PenPal Board</h2>
-        <p>A cozy pen pal network for 2SLGBTQIA+ folks, made with love by trans folks. Write letters, find your people.</p>
+        <p>A cozy pen pal network for 2SLGBTQIA+ folks, made with love by trans folks. <span class="more">Write letters, find your people.</span></p>
         <span class="go caps">Find a pen pal</span>
       </div>
     </a>
@@ -181,7 +221,7 @@
       <div>
         <span class="caps tag">Forestry</span>
         <h2 class="display">Clover Land Stewardship LLC</h2>
-        <p>Wildfire mitigation and ecological land management in Southwest Washington. Services include defensible space, fuel reduction, hazard trees, and native planting.</p>
+        <p>Wildfire mitigation and ecological land management in Southwest Washington. <span class="more">Services include defensible space, fuel reduction, hazard trees, and native planting.</span></p>
         <span class="go caps">Visit the business</span>
       </div>
     </a>
